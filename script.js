@@ -772,7 +772,7 @@ var glide = (function () {
   function render(y) {
     year = y;
     var d = data[y];
-    shelf.style.setProperty('--sprite', 'url("' + BASE + y + '.jpg")');
+    shelf.style.setProperty('--sprite', 'url("' + BASE + y + '.jpg' + (d.v ? '?v=' + d.v : '') + '")');
     shelf.style.setProperty('--rows-pct', d.rows * 100 + '%');
     grid.innerHTML = d.albums.map(function (a, i) {
       var p = (i % 5) * 25 + '% ' + Math.floor(i / 5) / (d.rows - 1) * 100 + '%';
@@ -817,7 +817,7 @@ var glide = (function () {
       if (year === m[1]) { close(); return; }
       var go = function () { open(m[1], a.closest('li')); };
       if (data) return go();
-      fetch(BASE + 'albums.json').then(function (r) { return r.json(); })
+      fetch(BASE + 'albums.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
         .then(function (j) { data = j; go(); })
         .catch(function () { window.location.href = a.href; });
     });

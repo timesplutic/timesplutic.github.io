@@ -125,7 +125,7 @@
           <ul class="highlights">
             <li>
               <span class="hl-tag">New</span>
-              <span>Two first-author papers on how ViTs attend and how they read have been accepted to ICLR '27!</span>
+              <span>Two first-author papers on <a href="#paper-qk-tree">① how ViTs attend</a> and <a href="#paper-read-window">② how they read</a> have been accepted to ICLR '27!</span>
             </li>
             <li>
               <span class="hl-tag hl-tag-alt">Open</span>
@@ -189,22 +189,7 @@
 
       <div class="papers">
 
-        <article class="paper t-psychic paper-featured reveal" data-tags="first interp">
-          <div class="card">
-            <div class="card-face">
-              <div class="paper-title"><h3>Read Where the Model Reads: Causal Anatomy of ViT Classification and Its Instruments</h3><span class="star" aria-label="First author" title="First author">★</span></div>
-              <div class="paper-fig"><img src="images/figs/rmr_window.png" alt="Patch-stream computation across layers L8 to L11 reaching CLS and the head only through the read window, shown for a one-layer and a two-layer window" loading="lazy"></div>
-              <div class="paper-body">
-                <div class="paper-meta"><span class="venue">ICLR 2027</span><span class="first-badge">First author</span></div>
-                <p class="authors"><strong>Junhyeok Kim</strong>, Jinyeong Kim, Seil Kang, Seong Jae Hwang</p>
-                <p class="desc">In ViTs, class evidence reaches CLS only through a few terminal layers, the read window.
-              Reading and attributing through this window yields far more causally faithful lenses and attention maps.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="paper t-psychic paper-featured reveal" data-tags="first interp">
+        <article id="paper-qk-tree" class="paper t-psychic paper-featured reveal" data-tags="first interp">
           <div class="card">
             <div class="card-face">
               <div class="paper-title"><h3>ViT Attention Weight as a Hierarchical Tree</h3><span class="star" aria-label="First author" title="First author">★</span></div>
@@ -214,6 +199,21 @@
                 <p class="authors"><strong>Junhyeok Kim</strong>, Minseo Kim, Seil Kang, Youngmin Kim, Seong Jae Hwang</p>
                 <p class="desc">Treating each concatenated query-key pair as a QK feature, a QK tree decomposes every ViT attention head into a hierarchy of nodes
               with consistent semantic roles. Selecting a single object-centric node yields a simple and effective object localizer.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="paper-read-window" class="paper t-psychic paper-featured reveal" data-tags="first interp">
+          <div class="card">
+            <div class="card-face">
+              <div class="paper-title"><h3>Read Where the Model Reads: Causal Anatomy of ViT Classification and Its Instruments</h3><span class="star" aria-label="First author" title="First author">★</span></div>
+              <div class="paper-fig"><img src="images/figs/rmr_window.png" alt="Patch-stream computation across layers L8 to L11 reaching CLS and the head only through the read window, shown for a one-layer and a two-layer window" loading="lazy"></div>
+              <div class="paper-body">
+                <div class="paper-meta"><span class="venue">ICLR 2027</span><span class="first-badge">First author</span></div>
+                <p class="authors"><strong>Junhyeok Kim</strong>, Jinyeong Kim, Seil Kang, Seong Jae Hwang</p>
+                <p class="desc">In ViTs, class evidence reaches CLS only through a few terminal layers, the read window.
+              Reading and attributing through this window yields far more causally faithful lenses and attention maps.</p>
               </div>
             </div>
           </div>

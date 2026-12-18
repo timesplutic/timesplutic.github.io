@@ -766,7 +766,6 @@ var glide = (function () {
       var paper = document.getElementById(a.getAttribute('href').slice(1));
       if (!paper || !paper.classList.contains('paper')) return;
       e.preventDefault();
-      if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
       scrollThenOpen(paper, e.pointerType ? e.pointerType !== 'mouse' : touchScreen.matches);
     });
   });

@@ -741,6 +741,42 @@ var glide = (function () {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(paper, false); }
     });
   });
+
+  // Links to a paper (href="#paper-...") scroll to its card, then lift it
+  function scrollThenOpen(paper, viaTouch) {
+    if (paper.offsetParent === null) {  // hidden by a filter: show everything first
+      var all = document.querySelector('.chip[data-filter="all"]');
+      if (all) all.click();
+    }
+    paper.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+    var done = false, last = -1, still = 0;
+    function go() { if (!done) { done = true; open(paper, viaTouch); } }
+    // Wait until the page stops moving, so the card lifts from where it rests
+    (function watch() {
+      if (done) return;
+      var y = window.scrollY;
+      still = y === last ? still + 1 : 0;
+      last = y;
+      if (still >= 6) go(); else requestAnimationFrame(watch);
+    })();
+    setTimeout(go, 1500);
+  }
+  document.querySelectorAll('a[href^="#paper-"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var paper = document.getElementById(a.getAttribute('href').slice(1));
+      if (!paper || !paper.classList.contains('paper')) return;
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+      scrollThenOpen(paper, e.pointerType ? e.pointerType !== 'mouse' : touchScreen.matches);
+    });
+  });
+  // Arriving with such a link (e.g. shared #paper-qk-tree) does the same
+  if (/^#paper-/.test(location.hash)) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target && target.classList.contains('paper')) {
+      window.addEventListener('load', function () { setTimeout(function () { scrollThenOpen(target, touchScreen.matches); }, 300); });
+    }
+  }
 })();
 
 // ---------- Album shelf ----------
